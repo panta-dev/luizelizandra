@@ -109,7 +109,7 @@ section{padding:92px 0}
 
 /* photo band */
 .photo-band{position:relative;padding:0;height:56vh;min-height:360px;overflow:hidden}
-.photo-band img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.photo-band img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
 .photo-band-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,30,8,.25),rgba(28,30,8,.55))}
 .photo-band-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Great Vibes',cursive;font-size:clamp(2.2rem,6vw,4rem);color:#fff;text-shadow:0 4px 26px rgba(0,0,0,.55)}
 
