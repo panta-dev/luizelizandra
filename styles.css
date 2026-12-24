@@ -137,8 +137,8 @@ body {
   text-align: center;
   padding: 120px 20px 80px;
   background:
-    linear-gradient(180deg, rgba(24, 28, 10, 0.55) 0%, rgba(40, 42, 9, 0.65) 100%),
-    url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+    linear-gradient(180deg, rgba(24, 28, 10, 0.42) 0%, rgba(40, 42, 9, 0.58) 100%),
+    url('assets/hero-bg.jpeg') center/cover no-repeat;
   color: var(--ivory);
 }
 
@@ -158,7 +158,7 @@ body {
 }
 
 .hero-title {
-  font-family: 'Great Vibes', cursive;
+  font-family: 'BraydenScript-Bold', 'Great Vibes', cursive;
   font-size: clamp(3.6rem, 9vw, 6.5rem);
   font-weight: 400;
   line-height: 1.1;
@@ -484,8 +484,8 @@ section {
 }
 
 .gift-card {
-  background-color: var(--bg-soft);
-  border: 1px solid var(--border-soft);
+  background-color: var(--bg-card);
+  border: 1px solid rgba(90, 91, 25, 0.16);
   border-radius: var(--radius-md);
   padding: 22px;
   display: flex;
@@ -662,7 +662,7 @@ section {
 }
 
 .footer-names {
-  font-family: 'Great Vibes', cursive;
+  font-family: 'BraydenScript-Bold', 'Great Vibes', cursive;
   font-size: 2.6rem;
   margin-bottom: 4px;
 }
