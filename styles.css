@@ -202,3 +202,23 @@ section{padding:92px 0}
   .lightbox-nav{width:44px;height:44px}
   .lightbox-nav.prev{left:10px}.lightbox-nav.next{right:10px}
 }
+
+/* modal pix */
+.gifts-note a{color:var(--olive);font-weight:600}
+.modal-backdrop{position:fixed;inset:0;background:rgba(18,19,5,.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;z-index:300;padding:20px;overflow-y:auto}
+.modal-card{background:var(--paper);border-radius:24px;padding:38px 32px;max-width:460px;width:100%;position:relative;box-shadow:var(--shadow-md);text-align:center;margin:auto}
+.modal-close{position:absolute;top:12px;right:18px;background:none;border:none;font-size:2rem;cursor:pointer;color:var(--olive-deep);line-height:1}
+.modal-eyebrow{text-transform:uppercase;letter-spacing:2.5px;font-size:.72rem;color:var(--olive);font-weight:600;margin-bottom:8px}
+.modal-card h3{font-family:'Cormorant Garamond',serif;font-size:1.65rem;color:var(--olive-deep);line-height:1.25;margin-bottom:6px;padding:0 18px}
+.modal-price{font-size:1.45rem;font-weight:700;color:var(--olive);margin-bottom:18px}
+.pix-qr{display:flex;justify-content:center;margin:0 auto 16px;background:#fff;padding:14px;border:1px solid var(--border);border-radius:16px;width:fit-content;min-height:208px;min-width:208px;align-items:center}
+.pix-qr img,.pix-qr canvas{width:180px;height:180px}
+.modal-desc{font-size:.92rem;color:var(--muted);margin-bottom:18px}
+.pix-box{background:var(--bg-soft);border:1px solid var(--border);border-radius:12px;padding:13px 15px;margin-bottom:12px;text-align:left}
+.pix-label{display:block;font-size:.75rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.pix-copy-row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pix-copy-row code{font-size:.78rem;color:var(--olive-deep);word-break:break-all;line-height:1.45}
+.btn-copy{background:var(--olive);color:#fff;border:none;padding:8px 16px;border-radius:999px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;flex-shrink:0}
+.btn-copy:hover{background:var(--olive-dark)}
+.copy-feedback{font-size:.88rem;color:var(--olive);font-weight:600;margin-bottom:10px}
+.modal-thanks{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.1rem;color:var(--olive-deep);margin-top:14px}

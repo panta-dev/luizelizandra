@@ -167,7 +167,7 @@
       <div class="gifts-more-wrap" id="giftsMoreWrap">
         <button type="button" class="btn btn-outline-dark" id="loadMoreGifts">Ver todos os presentes</button>
       </div>
-      <p class="gifts-note reveal">O pagamento é feito com segurança na nossa lista oficial. Ao clicar em “Presentear”, você escolhe o item e finaliza por lá.</p>
+      <p class="gifts-note reveal">O presente vai direto para os noivos via PIX, sem taxas. Prefere cartão de crédito? <a href="https://sites.icasei.com.br/lizandraeluiz/pages/39268032" target="_blank" rel="noopener">Use nossa lista oficial</a>.</p>
     </div>
   </section>
 
@@ -217,6 +217,35 @@
     </div>
   </footer>
 
+
+  <!-- MODAL PIX -->
+  <div class="modal-backdrop hidden" id="pixModal" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="pixClose" aria-label="Fechar">&times;</button>
+      <p class="modal-eyebrow">Presentear os noivos via PIX</p>
+      <h3 id="pixTitle">Presente</h3>
+      <p class="modal-price" id="pixPrice">R$ 0,00</p>
+      <div class="pix-qr" id="pixQr" aria-label="QR Code PIX"></div>
+      <p class="modal-desc">Aponte a câmera do seu banco para o QR Code ou copie o código abaixo — o valor já vai preenchido.</p>
+      <div class="pix-box">
+        <span class="pix-label">PIX copia e cola:</span>
+        <div class="pix-copy-row">
+          <code id="pixCode"></code>
+          <button type="button" class="btn-copy" id="copyPixCode">Copiar</button>
+        </div>
+      </div>
+      <div class="pix-box">
+        <span class="pix-label">Chave PIX (CPF):</span>
+        <div class="pix-copy-row">
+          <code id="pixKey">39032208845</code>
+          <button type="button" class="btn-copy" id="copyPixKey">Copiar</button>
+        </div>
+      </div>
+      <p class="copy-feedback hidden" id="pixFeedback">Copiado! É só colar no app do seu banco.</p>
+      <p class="modal-thanks">Muito obrigado pelo carinho! ♥<br />Lizandra &amp; Luiz</p>
+    </div>
+  </div>
+
   <!-- LIGHTBOX -->
   <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar">&times;</button>
@@ -228,6 +257,7 @@
     <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Próxima foto">›</button>
   </div>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -99,13 +99,83 @@ function renderGifts() {
       <div class="gift-icon" aria-hidden="true">${g.icon}</div>
       <h3 class="gift-title">${g.title}</h3>
       <p class="gift-price">${brl(g.price)}</p>
-      <a class="btn btn-primary" href="${GIFTS_URL}" target="_blank" rel="noopener">Presentear</a>
+      <button type="button" class="btn btn-primary" data-gift="${g.title}" data-price="${g.price}">Presentear</button>
     </article>`).join('');
+  giftsGrid.querySelectorAll('[data-gift]').forEach(btn =>
+    btn.addEventListener('click', () => openPix(btn.dataset.gift, Number(btn.dataset.price))));
 }
 giftSearch.addEventListener('input', renderGifts);
 giftSort.addEventListener('change', renderGifts);
 document.getElementById('loadMoreGifts').addEventListener('click', () => { showAllGifts = true; renderGifts(); });
 renderGifts();
+
+
+// PIX direto para os noivos (BR Code / EMV com valor preenchido)
+const PIX_KEY = '39032208845';
+const PIX_NAME = 'LUIZ FELIPE PANTALEAO';
+const PIX_CITY = 'GUARULHOS';
+const emv = (id, value) => id + String(value.length).padStart(2, '0') + value;
+function crc16(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) : (crc << 1);
+    crc &= 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, '0');
+}
+function pixPayload(amount) {
+  const gui = emv('00', 'br.gov.bcb.pix') + emv('01', PIX_KEY);
+  const payload =
+    emv('00', '01') +
+    emv('26', gui) +
+    emv('52', '0000') +
+    emv('53', '986') +
+    emv('54', amount.toFixed(2)) +
+    emv('58', 'BR') +
+    emv('59', PIX_NAME) +
+    emv('60', PIX_CITY) +
+    emv('62', emv('05', '***')) +
+    '6304';
+  return payload + crc16(payload);
+}
+const pixModal = document.getElementById('pixModal');
+const pixFeedback = document.getElementById('pixFeedback');
+function openPix(title, price) {
+  document.getElementById('pixTitle').textContent = title;
+  document.getElementById('pixPrice').textContent = brl(price);
+  const code = pixPayload(price);
+  document.getElementById('pixCode').textContent = code;
+  pixFeedback.classList.add('hidden');
+  const qrBox = document.getElementById('pixQr');
+  qrBox.innerHTML = '';
+  if (window.QRCode) {
+    new QRCode(qrBox, { text: code, width: 180, height: 180, correctLevel: QRCode.CorrectLevel.M });
+  } else {
+    qrBox.textContent = 'Use o código copia e cola abaixo.';
+  }
+  pixModal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function closePix() {
+  pixModal.classList.add('hidden');
+  document.body.style.overflow = '';
+}
+document.getElementById('pixClose').addEventListener('click', closePix);
+pixModal.addEventListener('click', e => { if (e.target === pixModal) closePix(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePix(); });
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (_) {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); ta.remove();
+  }
+  pixFeedback.classList.remove('hidden');
+}
+document.getElementById('copyPixCode').addEventListener('click', () =>
+  copyText(document.getElementById('pixCode').textContent));
+document.getElementById('copyPixKey').addEventListener('click', () => copyText(PIX_KEY));
 
 // Galeria — fotos reais do casal
 const TOTAL_PHOTOS = 33;
